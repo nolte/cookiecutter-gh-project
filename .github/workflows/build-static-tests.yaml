@@ -3,9 +3,9 @@ on:
 
 jobs:
   static:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-pre-commit.yaml@v1.1.19
+    uses: nolte/gh-plumbing/.github/workflows/reusable-pre-commit.yaml@v1.1.26
   security:
-    uses: nolte/gh-plumbing/.github/workflows/reusable-trivy.yaml@v1.1.19
+    uses: nolte/gh-plumbing/.github/workflows/reusable-trivy.yaml@v1.1.26
 
   render:
     name: "Render template (positive + negative)"

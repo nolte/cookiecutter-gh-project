@@ -1,6 +1,6 @@
 {
     "extends": [
-      "github>nolte/{{cookiecutter.plumbing_repo}}//renovate-configs/common#v1.1.18",
+      "github>nolte/{{cookiecutter.plumbing_repo}}//renovate-configs/common#v3.0.0",
       "group:all"
     ]
   }

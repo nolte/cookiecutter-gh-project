@@ -81,8 +81,8 @@ jobs:
           restore-keys: |
             {{"${{"}} runner.os {{"}}"}}-pip-
 
-      - uses: actions/setup-python@v5
-      - uses: BSFishy/pip-action@v1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      - uses: BSFishy/pip-action@8f2d471d809dc20b6ada98c91910b6ae6243f318 # v1
         with:
           packages: |
             cookiecutter
@@ -108,7 +108,7 @@ jobs:
 
       - name: Check if there are changes
         id: changes
-        uses: nolte/has-changes-action@feature/subdirectory
+        uses: nolte/has-changes-action@941fad3467e7165a86e69ae4b5702e5be088e7dc # feature/subdirectory
         with:
           workingdirectory: boilerplate-update/{{ cookiecutter.module_slug }}
 
@@ -120,7 +120,7 @@ jobs:
           git commit -m "update boilercode"
 
       - name: Push changes
-        uses: ad-m/github-push-action@master
+        uses: ad-m/github-push-action@7fba72704ad2db819788db8f2d9e7d1dfbebe089 # master
         if: steps.changes.outputs.changed == 1
         with:
           github_token: {{"${{"}} secrets.GH_WORKFLOW_TOKEN {{"}}"}}

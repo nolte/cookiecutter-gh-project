@@ -14,12 +14,12 @@ jobs:
           git config --global user.email github-actions@github.com
 
       - name: Checkout sources
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: {{"${{"}} github.head_ref {{"}}"}}
           path: sources/{{ cookiecutter.module_slug }}
 
-      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         id: boilerplate-update-branch-exists
         with:
           github-token: {{"${{"}}secrets.GITHUB_TOKEN}}
@@ -39,7 +39,7 @@ jobs:
             return true
 
       - name: Checkout boilerplate update branch if exists
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.boilerplate-update-branch-exists.outputs.result == 'true'
         with:
           ref: "lifecycle/boilerplate-update"
@@ -48,7 +48,7 @@ jobs:
 
       - name: Checkout Original to update path
         if: steps.boilerplate-update-branch-exists.outputs.result == 'false'
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: {{"${{"}} github.head_ref {{"}}"}}
           path: boilerplate-update/{{ cookiecutter.module_slug }}
@@ -74,14 +74,14 @@ jobs:
           git fetch --prune --unshallow
           git merge origin/develop -X theirs
 
-      - uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3.5.0
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/pip
           key: {{"${{"}} runner.os {{"}}"}}-pip-{{"${{"}} hashFiles('**/requirements.txt') {{"}}"}}
           restore-keys: |
             {{"${{"}} runner.os {{"}}"}}-pip-
 
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
       - uses: BSFishy/pip-action@8f2d471d809dc20b6ada98c91910b6ae6243f318 # v1
         with:
           packages: |
@@ -127,7 +127,7 @@ jobs:
           branch: lifecycle/boilerplate-update
           directory: boilerplate-update/{{ cookiecutter.module_slug }}
 
-      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         if: steps.changes.outputs.changed == 1
         with:
           github-token: {{"${{"}}secrets.GITHUB_TOKEN{{"}}"}}

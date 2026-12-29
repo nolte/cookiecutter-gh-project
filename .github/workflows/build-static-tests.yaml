@@ -24,7 +24,7 @@ jobs:
       - name: Install cookiecutter + pre-commit
         run: |
           pip install -r requirements.txt
-          pip install pre-commit==4.5.0
+          pip install pre-commit==4.7.0
 
       - name: Render — defaults (all-n flags)
         run: |

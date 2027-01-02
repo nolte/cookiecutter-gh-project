@@ -8,5 +8,7 @@ jobs:
     secrets:
       token: ${{ secrets.GITHUB_TOKEN }}
     permissions:
+      # Declared by the called workflow; without it the run fails to start.
+      contents: read
       issues: write
       pull-requests: write
